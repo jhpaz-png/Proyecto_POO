@@ -26,6 +26,5 @@ La aplicación permite gestionar solicitudes de dos tipos de servicio asociados 
 
   ## Equipo y Repo
 * **Integrantes:** Josue  / Jhon
-* **Sección**  002D
 * **Docente:** Arturo
 * **Entrega:** Miércoles 9 de diciembre de 2026, 12:00 hrs
