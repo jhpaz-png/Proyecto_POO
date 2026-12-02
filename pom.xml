@@ -69,7 +69,7 @@
                         <!-- Se ejecuta con: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>duocuc.cl.ruta_limpia.HelloApplication</mainClass>
+                            <mainClass>duocuc.cl.ruta_limpia.App</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
