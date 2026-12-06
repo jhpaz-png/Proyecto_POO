@@ -1,6 +1,6 @@
 package duocuc.cl.ruta_limpia.model;
 
-import duocuc.cl.ruta_limpia.exception.ValidacionException;
+import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public class LimpiezaTapices extends OrdenLimpieza implements Resumible {
 
@@ -18,6 +18,13 @@ public class LimpiezaTapices extends OrdenLimpieza implements Resumible {
         setTratamiento(tratamiento);
     }
 
+    // Actualizacion de constructor sin estado: (el estado parte en "Pendiente" asi cumplimos con sobrecarga constructor)
+    public LimpiezaTapices(String codigo, String descripcion, int cantidadVisitas,
+                           Contratante contratante, String material, String tratamiento) {
+        this(codigo, descripcion, cantidadVisitas, "Pendiente", contratante, material, tratamiento);
+    }
+
+
     public String getMaterial() {
         return material;
     }
@@ -25,7 +32,7 @@ public class LimpiezaTapices extends OrdenLimpieza implements Resumible {
     public void setMaterial(String material) {
         if (material == null || !(material.equalsIgnoreCase("tela")
                 || material.equalsIgnoreCase("cuero"))) {
-            throw new ValidacionException("El material debe ser tela o cuero.");
+            throw new PersistenciaException("El material debe ser tela o cuero.");
         }
         this.material = material.toLowerCase();
     }
@@ -37,7 +44,7 @@ public class LimpiezaTapices extends OrdenLimpieza implements Resumible {
     public void setTratamiento(String tratamiento) {
         if (tratamiento == null || !(tratamiento.equalsIgnoreCase("normal")
                 || tratamiento.equalsIgnoreCase("profundo"))) {
-            throw new ValidacionException("El tratamiento debe ser normal o profundo.");
+            throw new PersistenciaException("El tratamiento debe ser normal o profundo.");
         }
         this.tratamiento = tratamiento.toLowerCase();
     }
