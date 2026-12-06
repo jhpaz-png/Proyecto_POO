@@ -1,6 +1,6 @@
 package duocuc.cl.ruta_limpia.model;
 
-import duocuc.cl.ruta_limpia.exception.ValidacionException;
+import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
 
@@ -22,7 +22,7 @@ public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
 
     public void setMetrosCuadrados(int metrosCuadrados) {
         if (metrosCuadrados < 1 || metrosCuadrados > 500) {
-            throw new ValidacionException("Los metros cuadrados deben estar entre 1 y 500.");
+            throw new PersistenciaException("Los metros cuadrados deben estar entre 1 y 500.");
         }
         this.metrosCuadrados = metrosCuadrados;
     }
@@ -34,7 +34,7 @@ public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
     public void setAcceso(String acceso) {
         if (acceso == null || !(acceso.equalsIgnoreCase("normal")
                 || acceso.equalsIgnoreCase("especial"))) {
-            throw new ValidacionException("El acceso debe ser normal o especial.");
+            throw new PersistenciaException("El acceso debe ser normal o especial.");
         }
         this.acceso = acceso.toLowerCase();
     }

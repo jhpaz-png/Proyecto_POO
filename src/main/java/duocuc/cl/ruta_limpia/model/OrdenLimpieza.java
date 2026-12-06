@@ -2,7 +2,7 @@
 
 package duocuc.cl.ruta_limpia.model;
 
-import duocuc.cl.ruta_limpia.exception.ValidacionException;
+import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public abstract class OrdenLimpieza {
 
@@ -30,7 +30,7 @@ public abstract class OrdenLimpieza {
 
     private static void validarCodigo(String codigo) {
         if (codigo == null || !codigo.matches("LIM-\\d{4}")) {
-            throw new ValidacionException(
+            throw new PersistenciaException(
                     "El código debe tener el formato LIM-0000 (LIM- seguido de 4 dígitos).");
         }
     }
@@ -47,7 +47,7 @@ public abstract class OrdenLimpieza {
 
     public void setDescripcion(String descripcion) {
         if (descripcion == null || descripcion.trim().isEmpty()) {
-            throw new ValidacionException("La descripción no puede estar vacía.");
+            throw new PersistenciaException("La descripción no puede estar vacía.");
         }
         this.descripcion = descripcion.trim();
     }
@@ -58,7 +58,7 @@ public abstract class OrdenLimpieza {
 
     public void setCantidadVisitas(int cantidadVisitas) {
         if (cantidadVisitas < 1 || cantidadVisitas > 100) {
-            throw new ValidacionException("La cantidad de visitas debe estar entre 1 y 100.");
+            throw new PersistenciaException("La cantidad de visitas debe estar entre 1 y 100.");
         }
         this.cantidadVisitas = cantidadVisitas;
     }
@@ -70,7 +70,7 @@ public abstract class OrdenLimpieza {
     public void setEstado(String estado) {
         if (estado == null || !(estado.equals("Pendiente")
                 || estado.equals("En proceso") || estado.equals("Finalizada"))) {
-            throw new ValidacionException(
+            throw new PersistenciaException(
                     "El estado debe ser Pendiente, En proceso o Finalizada.");
         }
         this.estado = estado;
@@ -82,7 +82,7 @@ public abstract class OrdenLimpieza {
 
     public void setContratante(Contratante contratante) {
         if (contratante == null) {
-            throw new ValidacionException("La solicitud debe tener un contratante asociado.");
+            throw new PersistenciaException("La solicitud debe tener un contratante asociado.");
         }
         this.contratante = contratante;
     }

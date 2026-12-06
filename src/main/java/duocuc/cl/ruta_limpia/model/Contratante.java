@@ -1,6 +1,6 @@
 package duocuc.cl.ruta_limpia.model;
 
-import duocuc.cl.ruta_limpia.exception.ValidacionException;
+import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public class Contratante {
 
@@ -10,7 +10,7 @@ public class Contratante {
 
     public Contratante(String codigo, String nombre, String correo) {
         if (codigo == null || !codigo.matches("ENT-\\d{4}")) {
-            throw new ValidacionException(
+            throw new PersistenciaException(
                     "El código del contratante debe tener el formato ENT-0000 (ENT- seguido de 4 dígitos).");
         }
         this.codigo = codigo;
@@ -28,7 +28,7 @@ public class Contratante {
 
     public void setNombre(String nombre) {
         if (nombre == null || nombre.trim().isEmpty()) {
-            throw new ValidacionException("El nombre del contratante no puede estar vacío.");
+            throw new PersistenciaException("El nombre del contratante no puede estar vacío.");
         }
         this.nombre = nombre.trim();
     }
@@ -39,11 +39,11 @@ public class Contratante {
 
     public void setCorreo(String correo) {
         if (correo == null || correo.trim().isEmpty()) {
-            throw new ValidacionException("El correo del contratante no puede estar vacío.");
+            throw new PersistenciaException("El correo del contratante no puede estar vacío.");
         }
         // Formato básico: texto@texto.texto, sin espacios
         if (!correo.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
-            throw new ValidacionException(
+            throw new PersistenciaException(
                     "El correo no tiene un formato válido (ejemplo: nombre@dominio.cl).");
         }
         this.correo = correo.trim();
