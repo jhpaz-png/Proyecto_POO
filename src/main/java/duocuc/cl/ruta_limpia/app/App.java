@@ -1,4 +1,4 @@
-package duocuc.cl.ruta_limpia;
+package duocuc.cl.ruta_limpia.app;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
