@@ -2,8 +2,6 @@
 
 Aplicación de escritorio desarrollada en **Java** con **JavaFX** y persistencia en base de datos relacional para la **Evaluación Final Transversal (EFT) – Desarrollo Orientado a Objetos**
 
-🚧 **Estado del proyecto:** En desarrollo
-
 ---
 
 ## 📋 Descripción del Caso
