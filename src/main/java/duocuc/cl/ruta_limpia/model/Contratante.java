@@ -4,7 +4,7 @@ import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public class Contratante {
 
-    private final String codigo; // formato ENT-0001, no cambia una vez creado
+    private final String codigo;
     private String nombre;
     private String correo;
 
@@ -41,11 +41,17 @@ public class Contratante {
         if (correo == null || correo.trim().isEmpty()) {
             throw new PersistenciaException("El correo del contratante no puede estar vacío.");
         }
-        // Formato básico: texto@texto.texto, sin espacios
+
         if (!correo.trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
             throw new PersistenciaException(
                     "El correo no tiene un formato válido (ejemplo: nombre@dominio.cl).");
         }
         this.correo = correo.trim();
     }
+
+    @Override
+    public String toString() {
+        return codigo + " - " + nombre;
+    }
+
 }

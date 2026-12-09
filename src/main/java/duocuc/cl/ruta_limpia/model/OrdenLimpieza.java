@@ -12,7 +12,7 @@ public abstract class OrdenLimpieza {
     private String estado; // Pendiente, En proceso o Finalizada
     private Contratante contratante;
 
-    // protected: solo lo llaman las clases hijas con super(...)
+
     protected OrdenLimpieza(String codigo, String descripcion, int cantidadVisitas,
                             String estado, Contratante contratante) {
         validarCodigo(codigo);
@@ -23,10 +23,10 @@ public abstract class OrdenLimpieza {
         setContratante(contratante);
     }
 
-    // Cada hija redefine este método con su propia fórmula (polimorfismo)
+
     public abstract double calcularValor();
 
-    // ---------- Validaciones (C7) ----------
+
 
     private static void validarCodigo(String codigo) {
         if (codigo == null || !codigo.matches("LIM-\\d{4}")) {
@@ -35,10 +35,10 @@ public abstract class OrdenLimpieza {
         }
     }
 
-    // ---------- Getters y setters ----------
+
 
     public String getCodigo() {
-        return codigo; // sin setter: el código no se puede modificar
+        return codigo;
     }
 
     public String getDescripcion() {

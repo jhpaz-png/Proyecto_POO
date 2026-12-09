@@ -4,7 +4,7 @@ import duocuc.cl.ruta_limpia.exception.PersistenciaException;
 
 public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
 
-    // Atributos propios (los 2 que pide C1)
+
     private int metrosCuadrados; // 1 a 500
     private String acceso;       // normal o especial
 
@@ -39,14 +39,14 @@ public class LimpiezaVidrios extends OrdenLimpieza implements Resumible {
         this.acceso = acceso.toLowerCase();
     }
 
-    // Redefinición del método abstracto del padre (polimorfismo)
+
     @Override
     public double calcularValor() {
         double tarifa = acceso.equals("especial") ? 150 : 50;
         return getCantidadVisitas() * metrosCuadrados * tarifa;
     }
 
-    // Implementación del contrato de la interfaz Resumible
+
     @Override
     public String obtenerResumen() {
         return "Limpieza de vidrios " + getCodigo() + ": " + getDescripcion()
