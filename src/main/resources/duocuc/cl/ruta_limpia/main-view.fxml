@@ -3,12 +3,46 @@
 <?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="408.0" prefWidth="403.0" spacing="20.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="duocuc.cl.ruta_limpia.controller.OrdenLimpiezaController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="duocuc.cl.ruta_limpia.controller.OrdenLimpiezaController">
 
-    <Label fx:id="welcomeText" />
-    <Button onAction="#onHelloButtonClick" text="Hello!" />
+   <HBox alignment="CENTER" maxWidth="1.7976931348623157E308" styleClass="caja-titulo">
+      <padding>
+         <Insets bottom="12" left="15" right="15" top="12" />
+      </padding>
+      <Label styleClass="titulo" text="RUTA LIMPIA" />
+   </HBox>
+
+   <VBox spacing="10">
+
+
+
+      <padding>
+         <Insets bottom="15" left="15" right="15" top="5" />
+      </padding>
+
+      <Label styleClass="subtitulo" text="SOLICITUDES DE LIMPIEZA">
+         <font>
+            <Font size="13.0" />
+         </font></Label>
+
+      <TextField fx:id="txtBuscar" promptText="Buscar por código o contratante" />
+      <TableView fx:id="tablaSolicitudes" prefHeight="350" prefWidth="750">
+         <columns>
+            <TableColumn fx:id="colCodigo" text="Código" />
+            <TableColumn fx:id="colContratante" text="Contratante" />
+            <TableColumn fx:id="colTipo" text="Tipo" />
+            <TableColumn fx:id="colVisitas" text="Visitas" />
+            <TableColumn fx:id="colEstado" text="Estado" />
+            <TableColumn fx:id="colValor" text="Valor" />
+         </columns>
+      </TableView>
+
+      <HBox spacing="10">
+         <Button fx:id="btnNueva" onAction="#nueva" text="Nueva" />
+         <Button fx:id="btnEditar" onAction="#editar" text="Editar" />
+         <Button fx:id="btnEliminar" onAction="#eliminar" text="Eliminar" />
+      </HBox>
+   </VBox>
 </VBox>
