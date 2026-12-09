@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox spacing="15" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="duocuc.cl.ruta_limpia.controller.NuevaSolicitudController">
+<VBox spacing="15" stylesheets="@estilos.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="duocuc.cl.ruta_limpia.controller.NuevaSolicitudController">
     <padding>
         <Insets bottom="15" left="15" right="15" top="15" />
     </padding>
@@ -15,10 +15,10 @@
             <Font name="System Bold" size="20.0" />
         </font></Label>
 
-    <!-- empieza -->
+
     <HBox spacing="40">
 
-        <!-- columna menu -->
+
         <GridPane hgap="10" vgap="10">
             <Label text="Código (LIM-0000)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
             <TextField fx:id="txtCodigo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
@@ -67,7 +67,7 @@
             </rowConstraints>
         </GridPane>
 
-        <!--  contratante nuevo -->
+
         <VBox spacing="10">
             <CheckBox fx:id="chkNuevoContratante" text="Registrar contratante nuevo" />
 
